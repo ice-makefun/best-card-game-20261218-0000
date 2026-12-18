@@ -310,7 +310,7 @@ function drawEnd(view, ctx, t, won) {
       won ? ['#ffd166', '#7ed491', '#ff9a4d'][i % 3] : '#5a6488', t + i, won ? 1 : 0.4);
   }
   const battle = view.battle;
-  const finalWin = won && view.campaign.cleared >= 5;
+  const finalWin = won && !view.quick && view.campaign.cleared >= 5;
   text(ctx, won ? (finalWin ? 'THE NINTH TIDE RECEDES' : 'VICTORY') : 'THE LANTERNS GO OUT', W / 2, 226, 54, won ? '#ffe9b8' : '#c8cede');
   const sub = won
     ? (finalWin ? 'Every warden beaten. The shore festival burns till dawn — thanks to you.'
@@ -329,7 +329,7 @@ function drawEnd(view, ctx, t, won) {
     text(ctx, label, 480, 366 + i * 23, 15, '#93a3cf', 'left', 600, 'Verdana, sans-serif');
     text(ctx, String(value), 800, 366 + i * 23, 15, '#f3ead2', 'right', 700, 'Verdana, sans-serif');
   });
-  if (won && !finalWin && view.screen === 'victory') {
+  if (won && !finalWin && !view.quick && view.screen === 'victory') {
     button(view, ctx, 'draft', 520, 496, 240, 54, 'Draft a reward card', { primary: true, size: 18 });
   } else if (won && finalWin) {
     button(view, ctx, 'again', 520, 496, 240, 54, 'Play again', { primary: true, size: 18 });

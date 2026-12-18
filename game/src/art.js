@@ -352,8 +352,12 @@ export function drawCard(ctx, def, inst, x, y, w, h, t, opts = {}) {
     text(ctx, line, x + w / 2, y + h * 0.71 + i * h * 0.075, Math.max(9, w * 0.088), '#3a3350', 'center', 600, 'Verdana, Geneva, sans-serif');
   });
   // suit strip
-  drawSuitIcon(ctx, def.suit, x + w / 2, y + h * 0.925, w * 0.055, s.deep);
-  text(ctx, s.name.toUpperCase(), x + w / 2, y + h * 0.925 + w * 0.001, Math.max(7, w * 0.05), 'rgba(0,0,0,0)');
+  const suitLabel = s.name.toUpperCase();
+  const suitSize = Math.max(8, w * 0.062);
+  ctx.font = `800 ${suitSize}px Verdana, sans-serif`;
+  const suitWidth = ctx.measureText(suitLabel).width;
+  drawSuitIcon(ctx, def.suit, x + w / 2 - suitWidth / 2 - w * 0.055, y + h * 0.925, w * 0.05, s.deep);
+  text(ctx, suitLabel, x + w / 2 + w * 0.03, y + h * 0.925, suitSize, s.deep, 'center', 800, 'Verdana, sans-serif');
   // cost orb
   const cr = w * 0.155;
   const cg = ctx.createRadialGradient(x + cr * 0.7, y + cr * 0.6, 2, x + cr * 0.85, y + cr * 0.85, cr * 1.25);
